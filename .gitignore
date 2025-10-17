@@ -1,0 +1,20 @@
+*.pyc
+*.swp
+*.swo
+*.egg
+*.egg-info
+*.log
+*.warc.gz
+
+.cache/
+.eggs/
+build/
+dist/
+.tox/*
+__pycache__/*
+
+# virtualenv
+bin/
+include/
+lib/
+pip-selfcheck.json
