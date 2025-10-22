@@ -141,17 +141,6 @@ class Downloads:
     each available hash algorithm.
     """
 
-    def __init__(self, page_uri, auth=None, download=True, destination=''):
-        self.page_uri = page_uri
-        self.auth = auth
-        self.download = download
-        if self.download:
-            self.get_q = multiprocessing.JoinableQueue()
-        self.checksums = defaultdict(list)
-        self.urls = []
-        self.destination = '' if destination == '.' else destination
-        self.populate_downloads()
-
     def populate_downloads(self):
         """Repeat webdata requests to gather downloadable file info."""
         session = make_session(self.auth)
@@ -170,6 +159,17 @@ class Downloads:
                                     'checksums': f['checksums']})
             current_uri = webdata.get('next', None)
         session.close()
+
+    def __init__(self, page_uri, auth=None, download=True, destination=''):
+        self.page_uri = page_uri
+        self.auth = auth
+        self.download = download
+        if self.download:
+            self.get_q = multiprocessing.JoinableQueue()
+        self.checksums = defaultdict(list)
+        self.urls = []
+        self.destination = '' if destination == '.' else destination
+        self.populate_downloads()
 
     def generate_manifests(self):
         """Produce manifest files for all hash algorithms."""
