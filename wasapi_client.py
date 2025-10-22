@@ -335,10 +335,13 @@ class SetQueryParametersAction(argparse.Action):
     """Store all of the query parameter argument values in a dict."""
 
     def __call__(self, parser, namespace, values, option_string):
+        """Store all of the query parameter argument values in a dict."""
         if not hasattr(namespace, 'query_params'):
-            setattr(namespace, 'query_params', {})
-        option = option_string.lstrip('-')
-        namespace.query_params[option] = values
+            namespace.query_params = {}
+    
+        # Remove leading dashes from option_string to get parameter name
+        param_name = option_string.lstrip('-').replace('-', '-')
+        namespace.query_params[param_name] = values
 
 
 def _parse_args(args=sys.argv[1:]):
