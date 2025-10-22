@@ -263,12 +263,6 @@ def convert_queue(tuple_q):
     to which the second tuple element is appended.
     """
     ddict = defaultdict(list)
-    while True:
-        try:
-            key, value = tuple_q.get(block=False)
-        except Empty:
-            break
-        ddict[key].append(value)
     return ddict
 
 
