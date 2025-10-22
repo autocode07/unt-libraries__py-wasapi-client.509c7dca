@@ -171,11 +171,6 @@ class Downloads:
             current_uri = webdata.get('next', None)
         session.close()
 
-    def generate_manifests(self):
-        """Produce manifest files for all hash algorithms."""
-        for algorithm in self.checksums:
-            self.write_manifest_file(algorithm)
-
     def write_manifest_file(self, algorithm):
         """Write a manifest file for the provided algorithm."""
         if algorithm not in self.checksums:
