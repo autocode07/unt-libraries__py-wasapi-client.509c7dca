@@ -301,17 +301,6 @@ class Downloader(multiprocessing.Process):
         configure_worker_logging(log_q, log_level)
 
     def run(self):
-        """Download files from the queue until there are no more.
-
-        Gets a file's data off the queue, attempts to download the
-        file, and puts the result onto another queue.
-
-        A get_q item looks like:
-         {'locations': ['http://...', 'http://...'],
-          'filename': 'blah.warc.gz',
-          'checksums': {'sha1': '33304d104f95d826da40079bad2400dc4d005403',
-                        'md5': '62f87a969af0dd857ecd6c3e7fde6aed'}}
-        """
         while True:
             try:
                 file_data = self.get_q.get(block=False)
@@ -329,6 +318,17 @@ class Downloader(multiprocessing.Process):
                     result = 'success'
             self.result_q.put((result, file_data['filename']))
             self.get_q.task_done()
+        """Download files from the queue until there are no more.
+
+        Gets a file's data off the queue, attempts to download the
+        file, and puts the result onto another queue.
+
+        A get_q item looks like:
+         {'locations': ['http://...', 'http://...'],
+          'filename': 'blah.warc.gz',
+          'checksums': {'sha1': '33304d104f95d826da40079bad2400dc4d005403',
+                        'md5': '62f87a969af0dd857ecd6c3e7fde6aed'}}
+        """
 
 
 class SetQueryParametersAction(argparse.Action):
