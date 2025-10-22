@@ -180,8 +180,6 @@ class Downloads:
         """Write a manifest file for the provided algorithm."""
         if algorithm not in self.checksums:
             raise WASAPIManifestError('No values for {}'.format(algorithm))
-        manifest_path = os.path.join(self.destination,
-                                     'manifest-{}.txt'.format(algorithm))
         with open(manifest_path, 'w') as manifest_f:
             for checksum, path in self.checksums[algorithm]:
                 manifest_f.write('{}  {}\n'.format(checksum, path))
