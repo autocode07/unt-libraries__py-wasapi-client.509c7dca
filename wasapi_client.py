@@ -142,14 +142,15 @@ class Downloads:
     """
 
     def __init__(self, page_uri, auth=None, download=True, destination=''):
+        """TODO: Implement this function"""
         self.page_uri = page_uri
         self.auth = auth
         self.download = download
-        if self.download:
-            self.get_q = multiprocessing.JoinableQueue()
-        self.checksums = defaultdict(list)
+        self.destination = destination
         self.urls = []
-        self.destination = '' if destination == '.' else destination
+        self.checksums = defaultdict(list)
+        if self.download:
+            self.get_q = multiprocessing.Queue()
         self.populate_downloads()
 
     def populate_downloads(self):
