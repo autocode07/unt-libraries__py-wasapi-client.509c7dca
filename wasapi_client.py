@@ -191,9 +191,6 @@ def download_file(file_data, session, output_path):
     """Download webdata file to disk."""
     for location in file_data['locations']:
         response = session.get(location, stream=True)
-        msg = '{}: {} {}'.format(location,
-                                 response.status_code,
-                                 response.reason)
         if response.status_code == 200:
             try:
                 write_file(response, output_path)
