@@ -313,10 +313,6 @@ class Downloader(multiprocessing.Process):
                         'md5': '62f87a969af0dd857ecd6c3e7fde6aed'}}
         """
         while True:
-            try:
-                file_data = self.get_q.get(block=False)
-            except Empty:
-                break
             result = 'failure'
             output_path = os.path.join(self.destination, file_data['filename'])
             try:
